@@ -1,0 +1,158 @@
+%-------------------------
+% ATS-Friendly 1-Page Resume Template
+% Verified Typography & Progressive Compression Architecture
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[margin=0.33in]{geometry}
+
+% Define clean link colors
+\definecolor{LinkColor}{RGB}{0, 50, 200}
+
+% Apply color and styling to hyperref links
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkColor,
+    filecolor=LinkColor,
+    urlcolor=LinkColor,
+}
+
+% Command for clean underlined blue links
+\newcommand{\headerLink}[2]{\href{#1}{\underline{#2}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section Titles - High vertical density calibrated for strict 1-page fit
+\titleformat{\section}{
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+% Custom list items with anti-collision vertical rhythm
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.98\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-4pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape FIRSTNAME LASTNAME} \\ \vspace{1pt}
+    \small
+    \faPhone\ \headerLink{tel:+1234567890}{+1 234 567 890} $|$
+    \faEnvelope\ \headerLink{mailto:email@domain.com}{email@domain.com} $|$
+    \faLinkedin\ \headerLink{https://linkedin.com/in/username}{linkedin.com/in/username} $|$
+    \faGithub\ \headerLink{https://github.com/username}{github.com/username} $|$
+    \faGlobe\ \headerLink{https://portfolio.com}{portfolio.com}
+\end{center}
+\vspace{-11pt}
+
+%-----------EDUCATION-----------
+\section{education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University Name}{City, State / Country}
+      {Degree Title in Field of Study}{Graduation Date (e.g. June 2027)}
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{technical skills}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=0.5pt]
+    \small{\item{
+     \textbf{Languages}{: Java, Python, C++, JavaScript, TypeScript, SQL, HTML5, CSS3} \\
+     \textbf{Backend \& Systems}{: Spring Boot, FastAPI, Node.js, Express.js, RESTful APIs, Docker} \\
+     \textbf{Databases \& Storage}{: PostgreSQL, MySQL, SQLite, MongoDB, Relational Schema Normalization} \\
+     \textbf{Core Concepts}{: Data Structures \& Algorithms, OOP, Operating Systems, Computer Networks} \\
+     \textbf{Tools \& Workflows}{: Git, GitHub Actions, Postman, Linux, JUnit, Agile, SDLC}
+    }}
+ \end{itemize}
+ \vspace{-6pt}
+
+%-----------EXPERIENCE-----------
+\section{experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Role Title}{Dates (e.g. June 2026 - Present)}
+      {Company Name}{Location / Remote}
+      \resumeItemListStart
+        \resumeItem{Engineered core backend service or pipeline delivering measurable impact and schema reliability.}
+        \resumeItem{Implemented asynchronous handlers and unit test coverage, reducing latency and operational friction.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Project Name} $|$ \emph{Tech Stack (e.g. Python, FastAPI, Docker)}}{Month Year}
+      \vspace{-3pt}
+      \hspace{15pt}\small{\faGlobe\ \headerLink{https://live-url.com}{live-url.com} $|$ \faGithub\ \headerLink{https://github.com/username/repo}{github.com/username/repo}}
+      \resumeItemListStart
+        \resumeItem{Architected core system features and asynchronous API handlers solving key functional problem.}
+        \resumeItem{Engineered database schema, automated testing suites, and deployed service under production constraints.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS \& PRACTICES-----------
+\section{certifications \& engineering practices}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=0.5pt]
+    \small{\item{
+     \textbf{Credentials}{: Certified Credential Name (Issuing Body), Second Credential (Issuing Body)} \\
+     \textbf{Engineering Rigor}{: Comprehensive Postman API validation, structured logging, CI/CD automated deployments}
+    }}
+ \end{itemize}
+
+\end{document}
