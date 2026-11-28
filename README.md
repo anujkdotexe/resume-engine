@@ -7,20 +7,44 @@ An intelligent, zero-hallucination agentic pipeline that generates tailored, ATS
 ## Quickstart (Under 2 Minutes)
 
 ### 1. Install Tectonic (One-Time Setup)
-To compile `.tex` directly into `.pdf` locally with zero Overleaf dependency, install **Tectonic** (a standalone, self-contained engine ~25 MB):
+To compile `.tex` files directly into `.pdf` locally with zero Overleaf dependency, install **Tectonic** (a modern, standalone TeX engine ~25 MB):
 
-* **Windows:**
-  - Download `tectonic.exe` from [GitHub Releases](https://github.com/tectonic-typesetting/tectonic/releases) and place it in your `PATH` (e.g. `C:\Users\<User>\.local\bin` or inside the workspace folder).
-* **macOS:**
+#### macOS
+* **Via Homebrew (Recommended):**
   ```bash
   brew install tectonic
   ```
-* **Linux:**
+* **Without Homebrew (Official Installer Script):**
   ```bash
   curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
   ```
+* **Manual Download:**
+  1. Download the archive for your architecture from [GitHub Releases](https://github.com/tectonic-typesetting/tectonic/releases/latest):
+     - Apple Silicon (M1/M2/M3/M4): `tectonic-*-aarch64-apple-darwin.tar.gz`
+     - Intel Macs: `tectonic-*-x86_64-apple-darwin.tar.gz`
+  2. Extract and move to `/usr/local/bin/`:
+     ```bash
+     sudo mv tectonic /usr/local/bin/
+     ```
+  *(If macOS Gatekeeper flags it, run: `xattr -d com.apple.quarantine /usr/local/bin/tectonic`)*
 
-*Tectonic automatically downloads and caches all required packages on the fly in seconds.*
+#### Windows
+* **Direct Download:** Download `tectonic.exe` from [GitHub Releases](https://github.com/tectonic-typesetting/tectonic/releases/latest) and place it in your `PATH` (e.g. `C:\Users\<YourUsername>\.local\bin` or directly in this workspace folder).
+* **Via PowerShell (One-Liner):**
+  ```powershell
+  Invoke-WebRequest -Uri "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-pc-windows-msvc.zip" -OutFile "$env:TEMP\tectonic.zip"; Expand-Archive -Path "$env:TEMP\tectonic.zip" -DestinationPath "$env:LOCALAPPDATA\Microsoft\WindowsApps" -Force
+  ```
+
+#### Linux
+```bash
+curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+# Or on Arch Linux:
+sudo pacman -S tectonic
+# Or on Ubuntu / Debian (via snap):
+sudo snap install tectonic
+```
+
+*Note: On its very first run, Tectonic will automatically fetch and cache standard LaTeX packages. All subsequent compilations run offline in ~1–2 seconds.*
 
 ---
 
