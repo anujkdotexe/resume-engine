@@ -38,6 +38,7 @@ Always strictly follow this folder and file naming structure:
      `\hspace{15pt}\small{\faGlobe\ \headerLink{<DestinationURL>}{<ShortDisplayAnchor>} $|$ \faGithub\ \headerLink{<DestinationURL>}{<ShortDisplayAnchor>}}`
 5. **Anti-Collision Vertical Rhythm:**
    * Never set subheading table offset to `-6pt` or `-7pt` (causes company names to collide with bullet points). Use `\vspace{-5pt}`.
+   * For project headings with link rows, always terminate the heading with `{} \vspace{0.1pt} \\` before the indented `\hspace{15pt}\small{\faGlobe...}` row to prevent links from colliding directly on top of project titles. Never insert negative `\vspace` between the heading and link row.
    * Reclaim space at section headers (`\titleformat{\section}{\vspace{-3pt}...}`) and header bottom (`\vspace{-11pt}`), not inside role text.
 
 ---

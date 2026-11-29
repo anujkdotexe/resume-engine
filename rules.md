@@ -53,11 +53,18 @@ Every single rule in this document was forged from real-world compiler breaks, A
 
 ## III. Anti-Collision Spacing Architecture (Fixing Visual Text Collisions)
 
-* **The Incident (Nasdaq / BofA / Terralogic Models):** High-density vertical compression (`\vspace{-6pt}` on tables, `\vspace{-3pt}` on items) often causes font ascenders/descenders to collide—company names overlap with bullet points, and consecutive roles bleed together.
+* **The Incident (Nasdaq / BofA / Terralogic Models & Project Heading Collisions):** High-density vertical compression (`\vspace{-6pt}` on tables, `\vspace{-3pt}` on items) often causes font ascenders/descenders to collide—company names overlap with bullet points, consecutive roles bleed together, or project dual-domain link rows collide directly on top of project titles.
 * **The Fix:**
   1. Set the subheading table trailing offset to `\vspace{-5pt}` (never `-6pt` or `-7pt`).
-  2. Use a distinct `\resumeSubHeadingListStart` with `itemsep=0pt` and `\resumeItemListEnd` with `\vspace{-3pt}` for an organic 3-4pt separator between the last bullet of one company and the title of the next company without dead white space.
-  3. Reclaim vertical budget at **section transitions** instead of compressing role interiors:
+  2. For project headings with dual-domain link rows, pass empty `{}` for the second argument and append `\vspace{0.1pt} \\` to force a clean newline break before the link row:
+     ```latex
+     \resumeProjectHeading
+       {\textbf{Project Name} $|$ \emph{Tech Stack}}{} \vspace{0.1pt} \\
+       \hspace{15pt}\small{\faGlobe\ \headerLink{TargetURL}{Anchor} $|$ \faGithub\ \headerLink{TargetURL}{Anchor}}
+     ```
+     Never use `\vspace{-3pt}` immediately after `\resumeProjectHeading` without a line break (this causes the link row to be drawn directly on top of the project title).
+  3. Use a distinct `\resumeSubHeadingListStart` with `itemsep=0pt` and `\resumeItemListEnd` with `\vspace{-3pt}` for an organic 3-4pt separator between the last bullet of one company and the title of the next company without dead white space.
+  4. Reclaim vertical budget at **section transitions** instead of compressing role interiors:
      - Section title: `\titleformat{\section}{\vspace{-3pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]`
      - Header offset: `\vspace{-11pt}` below contact links.
 
